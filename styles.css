@@ -158,3 +158,60 @@ body:-ms-fullscreen .slides-container {
     opacity: 0.7;
 }
 
+/* Navigation Arrow Buttons */
+.nav-arrows {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+}
+
+.nav-arrow {
+    background: #1a365d;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 18px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.nav-arrow:hover {
+    background: #2c5282;
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.nav-arrow:active {
+    transform: scale(0.95);
+}
+
+.nav-arrow:disabled {
+    background: #cbd5e0;
+    cursor: not-allowed;
+    transform: none;
+    opacity: 0.5;
+}
+
+.nav-arrow:disabled:hover {
+    background: #cbd5e0;
+    transform: none;
+}
+
+/* Hide arrows in fullscreen mode */
+body:fullscreen .nav-arrows,
+body:-webkit-full-screen .nav-arrows,
+body:-moz-full-screen .nav-arrows,
+body:-ms-fullscreen .nav-arrows {
+    display: none;
+}
+

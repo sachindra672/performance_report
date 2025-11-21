@@ -19,6 +19,9 @@ function showSlide(n) {
             slide.classList.add('active');
         }
     });
+    
+    // Update navigation button states
+    updateNavButtons();
 }
 
 // Next slide
@@ -345,9 +348,11 @@ document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
         e.preventDefault();
         nextSlide();
+        updateNavButtons();
     } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
         e.preventDefault();
         prevSlide();
+        updateNavButtons();
     } else if (e.key === 'f' || e.key === 'F') {
         // F key for fullscreen
         e.preventDefault();
@@ -365,6 +370,40 @@ document.addEventListener('keydown', (e) => {
             toggleFullscreen();
         }
     }
+});
+
+// Update navigation button states
+function updateNavButtons() {
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    
+    if (prevBtn) {
+        prevBtn.disabled = currentSlide === 0;
+    }
+    if (nextBtn) {
+        nextBtn.disabled = currentSlide === totalSlides - 1;
+    }
+}
+
+// Add event listeners for arrow buttons
+document.addEventListener('DOMContentLoaded', () => {
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    
+    if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+            prevSlide();
+        });
+    }
+    
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+            nextSlide();
+        });
+    }
+    
+    // Initial button state update
+    updateNavButtons();
 });
 
 // Initialize
